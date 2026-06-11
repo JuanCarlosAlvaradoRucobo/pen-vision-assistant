@@ -1,0 +1,10 @@
+Ref,Componente,Descripción,Cantidad,Proveedor sugerido,Precio aprox USD
+U1,Seeed XIAO ESP32-S3 Sense,MCU ESP32-S3 + OV2640 + mic,1,Seeed Studio / LCSC,14.00
+U2,SSD1306 OLED 0.42",Display I2C 72x40px,1,AliExpress,2.50
+BT1,LiPo 3.7V 150mAh,Batería recargable — forma plana 5x18x40mm,1,AliExpress,3.00
+SW1,Botón SMD 3x6mm,Botón lateral tactile,1,LCSC,0.10
+R1,Resistencia 10kΩ 0402,Pull-up botón,1,LCSC,0.02
+C1 C2,Capacitor 100nF 0402,Desacople VCC,2,LCSC,0.04
+J1,(interno en XIAO),USB-C — integrado en XIAO ESP32-S3,-,-,-
+CASE,Carcasa 3D,PLA/PETG negro — STL incluido en /hardware/3d-models,1,Impresión propia,2.00
+,,,,TOTAL APROX,21.66

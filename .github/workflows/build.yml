@@ -1,0 +1,58 @@
+name: CI — Build & Test
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── Job 1: Unit tests Python (sin hardware) ──────────────────────────────
+  unit-tests:
+    name: Unit Tests (Python mock)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run mock tests
+        run: |
+          cd firmware
+          python -m pytest test/test_openai_mock.py -v
+
+  # ── Job 2: Build ESP-IDF firmware ────────────────────────────────────────
+  build-firmware:
+    name: Build ESP-IDF Firmware
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:v5.2.1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install IDF component dependencies
+        working-directory: firmware
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py --version
+
+      - name: Build firmware
+        working-directory: firmware
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py set-target esp32s3
+          idf.py build
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-bin
+          path: |
+            firmware/build/pen_vision_assistant.bin
+            firmware/build/bootloader/bootloader.bin
+            firmware/build/partition_table/partition-table.bin
+          retention-days: 30
